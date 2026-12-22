@@ -1,5 +1,12 @@
 # Pocket Kart Grand Prix
 
+[![make.fun · best-kart-racer-game-20261222-1600](https://make.fun/badge/best-kart-racer-game-20261222-1600.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+[![rank](https://make.fun/badge/best-kart-racer-game-20261222-1600/ywei-builds/pocket-kart-grand-prix/rank.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+[![reward](https://make.fun/badge/best-kart-racer-game-20261222-1600/ywei-builds/pocket-kart-grand-prix/reward.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+
+Entered in the make.fun bounty [Make the best kart racer game](https://make.fun/bounty/best-kart-racer-game-20261222-1600).
+Play it at https://ywei-builds.github.io/pocket-kart-grand-prix/
+
 A sunny toy-palette pseudo-3D kart racer in a single HTML file. Pick one of
 three tracks, line up on an eight-kart grid under the checkered gantry, and
 race three laps against seven AI rivals who rubber-band, bump and throw items

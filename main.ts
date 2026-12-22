@@ -18,7 +18,7 @@
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 // Play it locally with: node serve.ts  (then open http://localhost:8080)
 
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError, type DossierCaps } from './vendor/makefun-game.ts';
@@ -71,9 +71,15 @@ function checkScreenshots(): string[] {
     fail(`screenshots/ holds ${shots.length} images; the brief wants 3 or 4`);
   }
   for (const name of shots) {
-    const size = statSync(join(shotsDir, name)).size;
-    if (size > 262_144) fail(`screenshots/${name} is ${size} bytes, over the 256 KiB cap`);
-    if (size < 5_000) fail(`screenshots/${name} is only ${size} bytes; not a real render`);
+    const bytes = readFileSync(join(shotsDir, name));
+    if (bytes.length > 262_144) fail(`screenshots/${name} is ${bytes.length} bytes, over the 256 KiB cap`);
+    if (bytes.length < 5_000) fail(`screenshots/${name} is only ${bytes.length} bytes; not a real render`);
+    // A real render, not a renamed text file: JPEG starts FF D8, PNG the
+    // eight-byte signature. The dossier gate reads the same magic bytes.
+    const isJpeg = bytes[0] === 0xff && bytes[1] === 0xd8;
+    const isPng = bytes.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+    if (/\.jpe?g$/i.test(name) && !isJpeg) fail(`screenshots/${name} is named JPEG but lacks the JPEG header`);
+    if (/\.png$/i.test(name) && !isPng) fail(`screenshots/${name} is named PNG but lacks the PNG signature`);
   }
   return shots;
 }
