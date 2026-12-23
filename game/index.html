@@ -391,7 +391,7 @@ function buildTrack(idx) {
   // Item box rows: four across the road, the first one just past the
   // gantry so it is visible from the grid.
   G.itemBoxes = [];
-  for (let segI = 42; segI < G.segments.length; segI += 220) {
+  for (let segI = 42; segI < G.segments.length; segI += 180) {
     for (const off of [-0.66, -0.22, 0.22, 0.66]) {
       G.itemBoxes.push({ progress: segI * SEG, offset: off, respawnAt: 0 });
     }
@@ -1666,12 +1666,11 @@ function tryPickup(r) {
     if (G.time < b.respawnAt) continue;
     let rel = ((b.progress - r.progress) % G.trackLength + G.trackLength) % G.trackLength;
     if (rel > G.trackLength / 2) rel -= G.trackLength;
-    if (Math.abs(rel) < 430 && Math.abs(b.offset - r.offset) < 0.36) {
-      if (!r.isPlayer && Math.random() < 0.45) {
-        b.respawnAt = G.time + 6;
-        return;
-      }
-      b.respawnAt = G.time + 10;
+    if (Math.abs(rel) < 560 && Math.abs(b.offset - r.offset) < 0.46) {
+      if (!r.isPlayer && Math.random() < 0.45) return;
+      // Boxes stay up for everyone: rows are sparse, so a row must
+      // never be empty just because the pack ahead grabbed it first.
+      b.respawnAt = G.time + 0.3;
       const rank = r.isPlayer ? G.rank : 4;
       if (r.isPlayer) {
         r.rouletteT = 0.85;
