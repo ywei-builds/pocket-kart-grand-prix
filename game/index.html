@@ -1204,6 +1204,7 @@ function renderWorld() {
     }
   }
   for (const b of G.itemBoxes) {
+    if (G.time < b.respawnAt) continue;
     const e = entityScreen(b.progress, b.offset);
     if (!e) continue;
     const w = Math.min(92 * clamp(W / 1280, 0.55, 1), (e.scale * 560 * W) / 2);
@@ -1662,13 +1663,14 @@ function useItem(r) {
 function tryPickup(r) {
   if (r.item || r.rouletteT > 0) return;
   for (const b of G.itemBoxes) {
+    if (G.time < b.respawnAt) continue;
     let rel = ((b.progress - r.progress) % G.trackLength + G.trackLength) % G.trackLength;
     if (rel > G.trackLength / 2) rel -= G.trackLength;
     if (Math.abs(rel) < 560 && Math.abs(b.offset - r.offset) < 0.46) {
       if (!r.isPlayer && Math.random() < 0.45) return;
-      // Boxes stay up for everyone: rows are sparse, so a row must
-      // never be empty just because the pack ahead grabbed it first.
-      b.respawnAt = G.time + 0.3;
+      // Shared boxes with a short respawn: taken means gone (and
+      // visibly gone) for everyone, but back in 2 seconds.
+      b.respawnAt = G.time + 2;
       const rank = r.isPlayer ? G.rank : 4;
       if (r.isPlayer) {
         r.rouletteT = 0.85;
