@@ -358,7 +358,10 @@ function buildTrack(idx) {
   G.trackIdx = idx;
   G.track = TRACKS[idx];
   G.segments = [];
-  for (const s of G.track.sections) addRoad(s[0], s[1], s[2], s[3], s[4]);
+  for (const s of G.track.sections) {
+    addRoad(Math.round(s[0] * 1.7), Math.round(s[1] * 1.7),
+      Math.round(s[2] * 1.7), s[3], s[4]);
+  }
   G.trackLength = G.segments.length * SEG;
   const rnd = mulberry(G.track.seed);
   // Start gantry over the line, grandstands and a board near the grid so
@@ -388,7 +391,7 @@ function buildTrack(idx) {
   // Item box rows: four across the road, the first one just past the
   // gantry so it is visible from the grid.
   G.itemBoxes = [];
-  for (let segI = 42; segI < G.segments.length; segI += 52) {
+  for (let segI = 42; segI < G.segments.length; segI += 220) {
     for (const off of [-0.66, -0.22, 0.22, 0.66]) {
       G.itemBoxes.push({ progress: segI * SEG, offset: off, respawnAt: 0 });
     }
@@ -1668,7 +1671,7 @@ function tryPickup(r) {
         b.respawnAt = G.time + 6;
         return;
       }
-      b.respawnAt = G.time + 7;
+      b.respawnAt = G.time + 10;
       const rank = r.isPlayer ? G.rank : 4;
       if (r.isPlayer) {
         r.rouletteT = 0.85;
@@ -1677,7 +1680,7 @@ function tryPickup(r) {
         AudioSys.tone(740, 0.12, "square", 0.12);
       } else {
         r.item = weightedItem(rank);
-        r.itemTimer = 1.2 + Math.random() * 3.2;
+        r.itemTimer = 2.5 + Math.random() * 4.5;
       }
       return;
     }
