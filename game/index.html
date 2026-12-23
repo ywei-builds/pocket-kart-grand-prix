@@ -1074,8 +1074,11 @@ function drawSegment(seg) {
 function entityScreen(progress, offset) {
   const seg = findSegment(progress);
   if (!seg.screenValid) return null;
-  let rel = progress - G.player.progress;
-  if (rel < -G.trackLength / 2) rel += G.trackLength;
+  // Wrap by whole laps: entity progress is within one lap, player
+  // progress accumulates across laps, so a single +-trackLength
+  // correction is not enough by lap 3.
+  let rel = ((progress - G.player.progress) % G.trackLength
+    + G.trackLength) % G.trackLength;
   if (rel > G.trackLength / 2) rel -= G.trackLength;
   if (rel < -700 || rel > DRAW_DIST * SEG) return null;
   const pct = (((progress % SEG) + SEG) % SEG) / SEG;
