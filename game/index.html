@@ -391,7 +391,7 @@ function buildTrack(idx) {
   // Item box rows: four across the road, the first one just past the
   // gantry so it is visible from the grid.
   G.itemBoxes = [];
-  for (let segI = 42; segI < G.segments.length; segI += 180) {
+  for (let segI = 42; segI < G.segments.length; segI += 300) {
     for (const off of [-0.75, -0.45, -0.15, 0.15, 0.45, 0.75]) {
       G.itemBoxes.push({ progress: segI * SEG, offset: off, respawnAt: 0 });
     }
