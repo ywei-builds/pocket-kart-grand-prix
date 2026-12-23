@@ -5,60 +5,72 @@
 [![reward](https://make.fun/badge/best-kart-racer-game-20261222-1600/ywei-builds/pocket-kart-grand-prix/reward.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
 
 Entered in the make.fun bounty [Make the best kart racer game](https://make.fun/bounty/best-kart-racer-game-20261222-1600).
-Play it at https://ywei-builds.github.io/pocket-kart-grand-prix/
 
-A sunny toy-palette pseudo-3D kart racer in a single HTML file. Pick one of
-three tracks, line up on an eight-kart grid under the checkered gantry, and
-race three laps against seven AI rivals who rubber-band, bump and throw items
-back at you.
+A pseudo-3D kart racer in one self-contained page. Eight racers,
+three laps, seven AI rivals who rubber-band, dodge bananas and
+throw items back at you. Drift through bends to charge a boost in
+three spark tiers (blue, orange, magenta), and run through the
+rainbow item boxes for a boost mushroom, a homing shell or a
+banana to drop behind you.
+
+**Play it:** https://ywei-builds.github.io/pocket-kart-grand-prix/
 
 ## Tracks
 
-- **Sunny GP** — grandstands and rolling hills, the friendly opener.
-- **Sunset Coast** — palms and sea air at golden hour.
-- **Candy Canyon** — hairpins and big air between striped canyon walls.
+- **Sunny GP** — grandstands, striped grass and rolling hills.
+- **Sunset Coast** — palms and sand under an orange sky.
+- **Candy Canyon** — pink rock, cacti and hairpins with big air.
 
-## How to play
+Pick a track on the grid screen, then hit **Start Race**. Hold the
+gas through the countdown for a rocket start.
 
-Open `game/index.html` in a desktop browser (it plays offline, no network
-requests), or serve the folder:
-
-```sh
-node serve.ts   # then open http://localhost:8080
-```
+## Controls
 
 | Action | Keys |
 | --- | --- |
 | Accelerate / brake | `↑` `↓` or `W` `S` |
 | Steer | `←` `→` or `A` `D` |
-| Drift (hold through a corner, release for boost) | `Shift` |
+| Drift (hold in bends, release to boost) | `Shift` |
 | Use item | `Space` or `E` |
-| Pause | `P` |
+| Pause | `P` or `Esc` |
 | Mute | `M` |
+| Start / race again | `Enter` |
 
-On a phone in landscape, on-screen touch buttons replace the keys.
+On a phone in landscape, on-screen buttons cover steering, gas,
+drift and items.
 
-## Racing
+## How it works
 
-- **Drift** through corners to charge three spark tiers; releasing fires a
-  boost sized to the tier you reached.
-- **Item boxes** (`?`) spin a roulette: a boost mushroom, a homing shell that
-  hunts the kart ahead, or a banana dropped behind you.
-- The HUD keeps position and lap top-left, timer and item slot top-right, a
-  live minimap bottom-left, and speed plus drift charge bottom-right.
-- A countdown with a rocket-start window opens every race; off-road grass
-  slows you down, and kart-to-kart bumps shove both racers.
-- Finish all three laps to reach the results table with every racer's time.
+The circuit is a ring of short segments, each with a curve value
+and end heights. Every frame the segments ahead of the camera are
+projected into screen trapezoids with kerbs, lane markers, fog and
+trackside sprites (trees, palms, grandstands, tire stacks, the
+start gantry). Karts, item boxes, shells and bananas are drawn as
+vector canvas art, far to near, clipped by the hills they sit
+behind. The HUD shows live position, lap, race timer, held item,
+a minimap with all eight racers, speed and the drift charge bar.
+Sound is synthesized with WebAudio — countdown beeps, item jingles,
+drift noise, an engine hum — so the page loads nothing from the
+network and plays offline straight from these files.
 
-## Layout
+## Repository layout
 
-- `game/index.html` — the whole game: rendering, AI, items, WebAudio sound.
-- `main.ts` — the make.fun entry point; copies `game/` and `screenshots/`
-  to the output directory and writes `dossier.json`.
-- `vendor/makefun-game.ts` — the make.fun dossier library, copied unchanged
-  from the competition kit.
-- `screenshots/` — real renders: start grid, mid-race, finish table.
+- `game/index.html` — the whole game, one file, no build step.
+- `main.ts` — the make.fun entry point; copies `game/` and
+  `screenshots/` to the output directory and writes `dossier.json`.
+- `vendor/makefun-game.ts` — the make.fun dossier library, unchanged.
+- `screenshots/` — real renders of the game: grid, race, results.
+- `serve.ts` — tiny static server for local play (`node serve.ts`).
+- `index.html` — redirect so the repository root opens the game.
+
+## Run locally
+
+```sh
+node serve.ts        # then open http://localhost:8080
+```
+
+Or open `game/index.html` directly in a desktop browser.
 
 ## License
 
-MIT — see `LICENSE`.
+MIT — see [LICENSE](LICENSE).
